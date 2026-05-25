@@ -11,7 +11,7 @@ import sharp from 'sharp';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const MAPS_DIR = join(__dirname, '..', 'data');
-const OUT_DIR = join(__dirname, '..', 'public', 'maps', 'png');
+const OUT_DIR = join(__dirname, '..', 'public', 'maps', 'webp');
 const CONFIG_PATH = join(__dirname, '..', 'public', 'maps', 'layers.json');
 
 const DST_PROJ = '+proj=longlat +datum=WGS84 +no_defs';
@@ -55,8 +55,8 @@ for (const filename of tifFiles) {
     continue;
   }
 
-  const pngName = filename.replace(/\.tif$/i, '.png').replace(/['()]/g, '_');
-  const pngPath = join(OUT_DIR, pngName);
+  const webpName = filename.replace(/\.tif$/i, '.webp').replace(/['()]/g, '_');
+  const pngPath = join(OUT_DIR, webpName);
 
   let coords;
   try {
@@ -128,10 +128,10 @@ for (const filename of tifFiles) {
     const buf = await sharp(Buffer.from(raw), {
       raw: { width: readW, height: readH, channels: 4 },
     })
-      .png({ compressionLevel: 9, palette: true, colors: 256 })
+      .webp({ quality: 85 })
       .toBuffer();
     writeFileSync(pngPath, buf);
-    console.log(`  → ${pngName} (${(buf.length / 1024).toFixed(0)} KB)`);
+    console.log(`  → ${webpName} (${(buf.length / 1024).toFixed(0)} KB)`);
   } catch (err) {
     console.error(`  失败: ${filename}`, err.message);
     continue;
@@ -139,7 +139,7 @@ for (const filename of tifFiles) {
 
   layers.push({
     id: filename.replace(/\.tif$/i, ''),
-    png: `/maps/png/${pngName}`,
+    png: `/maps/webp/${webpName}`,
     coordinates: coords,
   });
 }

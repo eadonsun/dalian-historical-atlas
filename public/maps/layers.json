@@ -1,7 +1,7 @@
 [
   {
     "id": "1896",
-    "png": "/maps/png/1896.png",
+    "png": "/maps/webp/1896.webp",
     "coordinates": [
       [
         121.46934560813601,
@@ -23,7 +23,7 @@
   },
   {
     "id": "1899",
-    "png": "/maps/png/1899.png",
+    "png": "/maps/webp/1899.webp",
     "coordinates": [
       [
         121.60702616329407,
@@ -45,7 +45,7 @@
   },
   {
     "id": "1905",
-    "png": "/maps/png/1905.png",
+    "png": "/maps/webp/1905.webp",
     "coordinates": [
       [
         121.6086109165503,
@@ -67,7 +67,7 @@
   },
   {
     "id": "1906",
-    "png": "/maps/png/1906.png",
+    "png": "/maps/webp/1906.webp",
     "coordinates": [
       [
         121.60861779375745,
@@ -89,7 +89,7 @@
   },
   {
     "id": "1906(2)",
-    "png": "/maps/png/1906_2_.png",
+    "png": "/maps/webp/1906_2_.webp",
     "coordinates": [
       [
         121.6078416577422,
@@ -111,7 +111,7 @@
   },
   {
     "id": "1907",
-    "png": "/maps/png/1907.png",
+    "png": "/maps/webp/1907.webp",
     "coordinates": [
       [
         121.59652342107273,
@@ -133,7 +133,7 @@
   },
   {
     "id": "1909",
-    "png": "/maps/png/1909.png",
+    "png": "/maps/webp/1909.webp",
     "coordinates": [
       [
         121.60643187425435,
@@ -155,7 +155,7 @@
   },
   {
     "id": "1913",
-    "png": "/maps/png/1913.png",
+    "png": "/maps/webp/1913.webp",
     "coordinates": [
       [
         121.60403961369785,
@@ -177,7 +177,7 @@
   },
   {
     "id": "1921",
-    "png": "/maps/png/1921.png",
+    "png": "/maps/webp/1921.webp",
     "coordinates": [
       [
         121.56737371040074,
@@ -199,7 +199,7 @@
   },
   {
     "id": "1927",
-    "png": "/maps/png/1927.png",
+    "png": "/maps/webp/1927.webp",
     "coordinates": [
       [
         121.56061677061989,
@@ -221,7 +221,7 @@
   },
   {
     "id": "1931",
-    "png": "/maps/png/1931.png",
+    "png": "/maps/webp/1931.webp",
     "coordinates": [
       [
         121.57004761386118,
@@ -243,7 +243,7 @@
   },
   {
     "id": "1931'",
-    "png": "/maps/png/1931_.png",
+    "png": "/maps/webp/1931_.webp",
     "coordinates": [
       [
         121.63155618874245,

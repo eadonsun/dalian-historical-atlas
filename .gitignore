@@ -37,3 +37,6 @@ next-env.d.ts
 
 # source geotiffs (too large)
 /data/
+
+# png backup (too large)
+/assets-png-backup/
