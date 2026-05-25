@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl/dist/maplibre-gl-csp';
 import type { StyleSpecification } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { DALIAN_CENTER, DEFAULT_ZOOM, BASEMAP_STYLE } from '@/lib/config';
+import { DALIAN_CENTER, DEFAULT_ZOOM, getBasemapStyle } from '@/lib/config';
+
+const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN || '';
 
 interface LayerInfo {
   id: string;
@@ -63,7 +65,7 @@ export default function MapView({ activePeriodId, opacity }: Props) {
 
     const map = new maplibregl.Map({
       container,
-      style: BASEMAP_STYLE as StyleSpecification,
+      style: getBasemapStyle(MAPBOX_TOKEN) as StyleSpecification,
       center: DALIAN_CENTER,
       zoom: DEFAULT_ZOOM,
       attributionControl: false,

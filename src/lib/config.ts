@@ -27,23 +27,25 @@ export const PERIOD_ORDER: { id: string; label: string }[] = [
 ];
 
 // 底图
-export const BASEMAP_STYLE = {
-  version: 8,
-  sources: {
-    osm: {
-      type: 'raster' as const,
-      tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-      tileSize: 256,
-      attribution: '&copy; OpenStreetMap contributors',
+export function getBasemapStyle(token: string) {
+  return {
+    version: 8,
+    sources: {
+      mapbox: {
+        type: 'raster' as const,
+        tiles: [`https://api.mapbox.com/styles/v1/mapbox/dark-v11/tiles/{z}/{x}/{y}?access_token=${token}`],
+        tileSize: 512,
+        attribution: '&copy; Mapbox &copy; OpenStreetMap',
+      },
     },
-  },
-  layers: [
-    {
-      id: 'basemap',
-      type: 'raster' as const,
-      source: 'osm',
-      minzoom: 0,
-      maxzoom: 19,
-    },
-  ],
-};
+    layers: [
+      {
+        id: 'basemap',
+        type: 'raster' as const,
+        source: 'mapbox',
+        minzoom: 0,
+        maxzoom: 22,
+      },
+    ],
+  };
+}
