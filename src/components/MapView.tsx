@@ -48,8 +48,10 @@ export default function MapView({ activePeriodId, opacity }: Props) {
   opacityRef.current = opacity;
   const coordsRef = useRef<LayerInfo['coordinates'] | null>(null);
 
+  const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
   useEffect(() => {
-    fetch('/maps/layers.json')
+    fetch(`${BASE}/maps/layers.json`)
       .then((r) => r.json())
       .then(setLayers)
       .catch((err) => console.error('加载 layers.json 失败', err));
@@ -114,7 +116,7 @@ export default function MapView({ activePeriodId, opacity }: Props) {
 
     img.onload = onLoad;
     img.onerror = () => { img.style.visibility = ''; };
-    img.src = layer.png;
+    img.src = `${BASE}${layer.png}`;
 
     // 缓存命中时 onload 可能不触发
     if (img.complete && img.naturalWidth > 0) onLoad();
